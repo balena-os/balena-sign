@@ -51,11 +51,87 @@ curl -X POST ${SIGNING_SERVER_URL}/bootstrap \
 
 `db` is optional, if you are using hashes for authentication, you do not need the `db` certificate and you can omit it.
 
+## PKC keys
+
+Additional public key cryptography key types (e.g. for NVIDIA Jetson secure
+boot) can be created with `POST /pkc/key`. The only supported `key_type` is
+currently `rsa3072`.
+```
+curl -X POST ${SIGNING_SERVER_URL}/pkc/key \
+             -H "X-API-Key: XXX" \
+             -H "Content-type: application/json" \
+             -d '{"key_type": "rsa3072"}'
+```
+
+The response contains the key `fingerprint`, which can be used to fetch the
+PEM public key with `GET /pkc/key/{fingerprint}`. `GET /pkc/keys` lists all
+available PKC keys.
+
+The existing `/rsa/*` endpoints are unchanged and still create RSA-2048 keys.
+
+### Signing NVIDIA Jetson Orin images
+
+`POST /pkc/sign` signs a payload with a PKC key using RSA-PSS with a 32 byte
+salt and SHA-512 (default) or SHA-256, the scheme used by NVIDIA Jetson secure
+boot. The signature is returned base64-encoded in big-endian byte order.
+
+The whole Jetson Linux (L4T) image preparation stays on the build machine,
+only the signing operations are sent to balenaSign through the L4T HSM hooks:
+
+1. Copy [clients/jetson/tegrasign_v3_softhsm.py](clients/jetson/tegrasign_v3_softhsm.py)
+   over `Linux_for_Tegra/bootloader/tegrasign_v3_softhsm.py`.
+2. Write the configuration to `/etc/balenasign/jetson.json` (or to the path in
+   the `BALENASIGN_CONFIG` environment variable), readable only by the user
+   running the build (`chmod 600`):
+   ```
+   {"url": "https://sign.example.com", "api_key": "XXX", "pkc_key_id": "<fingerprint>"}
+   ```
+3. Fetch the public key, `flash.sh` only checks that the `-u` file exists:
+   `clients/jetson/get_pkc_pubkey.sh -o ~/keys/pkc_pub.pem`
+   (keep it outside of the `bootloader` directory).
+4. Run the usual flow with `--hsm -u pkc_pub.pem`, e.g.
+   `./flash.sh --no-flash --hsm -u pkc_pub.pem jetson-orin-nano-devkit internal`.
+   `flash.sh --hsm` requires the `python-pkcs11` Python package to be installed
+   even though the replacement module does not use it.
+
+Encryption of the boot images with the SBK is not supported.
+
+### NVIDIA Jetson EKB
+
+`POST /ekb/key` generates the OEM_K1 fuse key and the keys stored in the
+Jetson EKB (encrypted key blob) used by OP-TEE, and creates the EKB encrypted
+with OEM_K1. It requires NVIDIA's `gen_ekb.py`, see
+[nvidia/README.md](nvidia/README.md). The only supported `chip` is `t234`.
+```
+curl -X POST ${SIGNING_SERVER_URL}/ekb/key \
+             -H "X-API-Key: XXX" \
+             -H "Content-type: application/json" \
+             -d '{"chip": "t234"}'
+```
+
+The response contains the `key_id` of the key set. The keys never leave the
+server, `GET /ekb/image/{key_id}` (authenticated) returns only the encrypted
+EKB, to be used as `Linux_for_Tegra/bootloader/eks_t234.img` before signing.
+`GET /ekb/keys` lists all available key sets.
+
+An existing OEM_K1 can be passed as `"oem_k1": "<64 hex digits>"` to create
+an EKB for devices already fused with it, or with the all-zero OEM_K1 of
+unfused devices for testing. As whoever holds that OEM_K1 can decrypt the EKB
+and so learn all its keys, this is refused unless the server has
+`BALENASIGN_EKB_ALLOW_IMPORT=1` set. Such key sets are reported as
+`"imported": true` by `GET /ekb/key/{key_id}` (unauthenticated, no keys
+returned) and `GET /ekb/image/{key_id}`. There is no endpoint to get the
+OEM_K1 out for fuse burning yet.
+
 ## Configuration
 
 Specify the fleet that the provided `X-API-KEY` value has access to by setting a `FLEET_ID` to the ID of the fleet.
 
 ### Optional
+
+`BALENASIGN_EKB_ALLOW_IMPORT=1` allows importing an existing OEM_K1 with
+`POST /ekb/key`, see [NVIDIA Jetson EKB](#nvidia-jetson-ekb). Only set it on
+servers used for testing or for migrating already fused devices.
 
 It is possible to use an external LUKS-encrypted device (e.g. USB stick)
 as the secrets storage. The device has to be pre-populated elsewhere, balenaSign

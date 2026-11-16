@@ -44,6 +44,10 @@ RUN useradd -r balenasign -m -d /opt/balena/balenasign
 RUN mkdir -p /opt/balena/balenasign/secrets/gpg
 RUN mkdir -p /opt/balena/balenasign/secrets/x509
 
+# NVIDIA gen_ekb.py used to create Jetson EKBs, POST /ekb/key fails without
+# it, see nvidia/README.md
+COPY nvidia /usr/local/nvidia
+
 COPY start.sh /usr/local/bin/
 COPY src /opt/balena/balenasign
 COPY api.yml /opt/balena/balenasign/

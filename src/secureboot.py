@@ -254,3 +254,55 @@ def sign_efi(body, user):
     )
 
     return response
+
+
+def sign_cms(body, user):
+    # Detached CMS signature (DER), as checked by NVIDIA's L4TLauncher for
+    # the files it loads (extlinux.conf, kernel, initrd, DTBs and overlays)
+    key_id = body["key_id"]
+    key_file = os.path.join(X509_DIR, "%s.key" % key_id)
+    if not os.path.isfile(key_file):
+        return {"error": "Private key '%s' does not exist" % key_id}, 404
+
+    cert_file = os.path.join(X509_DIR, "%s.crt" % key_id)
+    if not os.path.isfile(cert_file):
+        return {"error": "Certificate '%s' does not exist" % key_id}, 404
+
+    try:
+        payload = binascii.a2b_base64(body["payload"])
+    except Exception as ex:
+        return {"error": "Failed to base64-decode payload: %s" % ex}, 400
+
+    with tempfile.NamedTemporaryFile(delete=False) as payload_file:
+        payload_filename = payload_file.name
+        payload_file.write(payload)
+
+    signature_filename = "%s.sig" % payload_filename
+
+    cmd = [
+        "openssl", "cms", "-sign", "-signer", cert_file, "-inkey", key_file,
+        "-binary", "-in", payload_filename, "-outform", "der",
+        "-out", signature_filename
+    ]
+    cmd_result = subprocess.run(cmd)
+
+    os.unlink(payload_filename)
+
+    if cmd_result.returncode != 0:
+        unlink_if_exists(signature_filename)
+        return {"error": "Signature failed"}, 500
+
+    with open(signature_filename, "rb") as signature_file:
+        signature = signature_file.read(1 << 28)
+        response = {
+            "signature": binascii.b2a_base64(signature).decode().rstrip("\n")
+        }
+
+    os.unlink(signature_filename)
+
+    LOG.info(
+        "%s successfully created a CMS signature using '%s' certificate",
+        user, key_id
+    )
+
+    return response

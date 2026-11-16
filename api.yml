@@ -300,6 +300,25 @@ paths:
               schema:
                 $ref: "#/components/schemas/securebootSignResponse"
 
+  /secureboot/cms:
+    post:
+      operationId: secureboot.sign_cms
+      description: Create a detached CMS signature of the payload, as checked by NVIDIA Jetson L4TLauncher
+      security:
+        - apiKey: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/securebootSignRequest"
+      responses:
+        200:
+          description: base64-encoded DER CMS signature
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/securebootCMSSignResponse"
+
   /kmod/cert/{cert_id}:
     get:
       operationId: kmod.cert
@@ -391,6 +410,126 @@ paths:
               schema:
                 $ref: "#/components/schemas/rsaSignResponse"
 
+  /pkc/keys:
+    get:
+      operationId: pkc.keys
+      responses:
+        200:
+          description: Fingerprints of PKC keys available on the server
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/pkcKeysResponse"
+
+  /pkc/key/{key_id}:
+    get:
+      operationId: pkc.key
+      parameters:
+        - $ref: "#/components/parameters/pkcKey"
+      responses:
+        200:
+          description: PEM public key for the given fingerprint
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/pkcKeyResponse"
+
+  /pkc/key:
+    post:
+      operationId: pkc.new
+      security:
+        - apiKey: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/pkcNewRequest"
+      responses:
+        200:
+          description: Fingerprint of the newly created PKC key
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/pkcNewResponse"
+
+  /pkc/sign:
+    post:
+      operationId: pkc.sign
+      description: Sign a payload with RSA-PSS (32 byte salt) as used for NVIDIA Jetson secure boot
+      security:
+        - apiKey: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/pkcSignRequest"
+      responses:
+        200:
+          description: base64-encoded RSA-PSS signature of the given payload, big-endian
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/pkcSignResponse"
+
+  /ekb/keys:
+    get:
+      operationId: ekb.keys
+      responses:
+        200:
+          description: Ids of the EKB key sets available on the server
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ekbKeysResponse"
+
+  /ekb/key:
+    post:
+      operationId: ekb.new
+      description: Generate the OEM_K1 fuse key and the keys of a NVIDIA Jetson EKB, and the EKB encrypted with them
+      security:
+        - apiKey: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ekbNewRequest"
+      responses:
+        200:
+          description: Id of the newly created EKB key set
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ekbNewResponse"
+
+  /ekb/key/{key_id}:
+    get:
+      operationId: ekb.key
+      parameters:
+        - $ref: "#/components/parameters/ekbKey"
+      responses:
+        200:
+          description: Details of the given EKB key set, without any key
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ekbKeyResponse"
+
+  /ekb/image/{key_id}:
+    get:
+      operationId: ekb.image
+      description: Encrypted EKB of the given key set, the keys are never returned
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: "#/components/parameters/ekbKey"
+      responses:
+        200:
+          description: base64-encoded encrypted EKB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ekbImageResponse"
+
   /imx/pkis:
     get:
       operationId: imx.pkis
@@ -475,6 +614,22 @@ components:
       required: true
       schema:
         $ref: "#/components/schemas/rsaKeyFingerprint"
+
+    pkcKey:
+      name: key_id
+      description: Fingerprint of the PKC key to fetch
+      in: path
+      required: true
+      schema:
+        $ref: "#/components/schemas/pkcKeyFingerprint"
+
+    ekbKey:
+      name: key_id
+      description: Id of the EKB key set to fetch
+      in: path
+      required: true
+      schema:
+        $ref: "#/components/schemas/ekbKeyId"
 
     pkiId:
       name: pki_id
@@ -801,6 +956,154 @@ components:
         signature:
           $ref: "#/components/schemas/base64"
 
+    pkcKeyType:
+      type: string
+      enum:
+        - rsa3072
+
+    pkcKeyFingerprint:
+      type: string
+      pattern: "^[a-fA-F0-9]+$"
+      example: "61D762833B1F104A4237E7E5B9C6464953950D96"
+
+    pkcKeyFingerprintList:
+      type: array
+      items:
+        $ref: "#/components/schemas/pkcKeyFingerprint"
+
+    pkcKeysResponse:
+      type: object
+      required:
+        - keys
+      properties:
+        keys:
+          $ref: "#/components/schemas/pkcKeyFingerprintList"
+
+    pkcNewRequest:
+      type: object
+      required:
+        - key_type
+      properties:
+        key_type:
+          $ref: "#/components/schemas/pkcKeyType"
+
+    pkcNewResponse:
+      type: object
+      required:
+        - fingerprint
+        - key_type
+      properties:
+        fingerprint:
+          $ref: "#/components/schemas/pkcKeyFingerprint"
+        key_type:
+          $ref: "#/components/schemas/pkcKeyType"
+
+    pkcKeyResponse:
+      type: object
+      required:
+        - key
+        - key_type
+      properties:
+        key:
+          type: string
+        key_type:
+          $ref: "#/components/schemas/pkcKeyType"
+
+    pkcSignRequest:
+      type: object
+      required:
+        - key_id
+        - payload
+      properties:
+        key_id:
+          $ref: "#/components/schemas/pkcKeyFingerprint"
+        payload:
+          $ref: "#/components/schemas/base64"
+        digest:
+          type: string
+          default: sha512
+          enum:
+            - sha256
+            - sha512
+
+    pkcSignResponse:
+      type: object
+      required:
+        - signature
+      properties:
+        signature:
+          $ref: "#/components/schemas/base64"
+
+    ekbChip:
+      type: string
+      enum:
+        - t234
+
+    ekbKeyId:
+      type: string
+      pattern: "^[a-fA-F0-9]+$"
+      example: "8d5a4b2b6c3e4f0a9b1c2d3e4f5a6b7c"
+
+    ekbKeyIdList:
+      type: array
+      items:
+        $ref: "#/components/schemas/ekbKeyId"
+
+    ekbKeysResponse:
+      type: object
+      required:
+        - keys
+      properties:
+        keys:
+          $ref: "#/components/schemas/ekbKeyIdList"
+
+    ekbNewRequest:
+      type: object
+      required:
+        - chip
+      properties:
+        chip:
+          $ref: "#/components/schemas/ekbChip"
+        oem_k1:
+          description: Existing hex-encoded OEM_K1 to use instead of generating one, only allowed with BALENASIGN_EKB_ALLOW_IMPORT=1
+          type: string
+          pattern: "^[a-fA-F0-9]{64}$"
+        payload_encryption:
+          description: Add the kernel/kernel-dtb (UEFI payload) encryption key to the EKB. With it, L4TLauncher decrypts the kernel, DTBs and initrd under UEFI Secure Boot, so they must be encrypted with it at build time.
+          type: boolean
+          default: false
+
+    ekbKeyResponse:
+      type: object
+      required:
+        - key_id
+        - chip
+        - imported
+      properties:
+        key_id:
+          $ref: "#/components/schemas/ekbKeyId"
+        chip:
+          $ref: "#/components/schemas/ekbChip"
+        imported:
+          description: Whether the OEM_K1 was imported instead of generated by the server
+          type: boolean
+        payload_encryption:
+          description: Whether the EKB holds the kernel/kernel-dtb (UEFI payload) encryption key
+          type: boolean
+
+    ekbNewResponse:
+      $ref: "#/components/schemas/ekbKeyResponse"
+
+    ekbImageResponse:
+      allOf:
+        - $ref: "#/components/schemas/ekbKeyResponse"
+        - type: object
+          required:
+            - ekb
+          properties:
+            ekb:
+              $ref: "#/components/schemas/base64"
+
     pkiId:
       type: string
       pattern: "^[a-fA-F0-9]+$"
@@ -967,6 +1270,14 @@ components:
         - signed
       properties:
         signed:
+          $ref: "#/components/schemas/base64"
+
+    securebootCMSSignResponse:
+      type: object
+      required:
+        - signature
+      properties:
+        signature:
           $ref: "#/components/schemas/base64"
 
     kmodCertResponse:
