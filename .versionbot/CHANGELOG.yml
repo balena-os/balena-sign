@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update packaging to v26.4
+      hash: 8b6f78a34970b74fc7a985ce25762d22c3bfb22b
+      body: |
+        Update packaging from 26.3 to 26.4
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.175
+  title: ""
+  date: 2026-11-28T12:54:51.674Z
+- commits:
     - subject: Update httpx to v0.29.0
       hash: b01928557d9d12a28148bdd8d9de2fadeefbd7d3
       body: |
