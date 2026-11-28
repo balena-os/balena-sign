@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update httpx to v0.29.0
+      hash: b01928557d9d12a28148bdd8d9de2fadeefbd7d3
+      body: |
+        Update httpx from 0.28.1 to 0.29.0
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.174
+  title: ""
+  date: 2026-11-28T12:01:03.070Z
+- commits:
     - subject: Update certifi to v2026.11.20
       hash: 47c6473567929caad729ea161d2007bce1a1caac
       body: |

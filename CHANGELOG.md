@@ -4,6 +4,11 @@ Change log
 # v0.1.0
 ## (2022-12-09)
 
+# v1.5.174
+## (2026-11-28)
+
+* Update httpx to v0.29.0 [balena-renovate[bot]]
+
 # v1.5.173
 ## (2026-11-27)
 
