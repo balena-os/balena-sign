@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update uvicorn to v0.55.0
+      hash: 3eb4158317d30ae7e4387b5a0d9781f713bab363
+      body: |
+        Update uvicorn from 0.54.0 to 0.55.0
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.177
+  title: ""
+  date: 2026-12-02T17:26:08.005Z
+- commits:
     - subject: Update semver to v3.2.0
       hash: c168f30abb6c0bb5ce8a96bac8163146d78679ca
       body: |
