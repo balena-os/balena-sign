@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update balena-sdk to v17.3.4
+      hash: 7d7d0f9fa8140971c2402b784e0948ed186f00a0
+      body: |
+        Update balena-sdk from 17.3.3 to 17.3.4
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.178
+  title: ""
+  date: 2026-12-02T18:59:34.945Z
+- commits:
     - subject: Update uvicorn to v0.55.0
       hash: 3eb4158317d30ae7e4387b5a0d9781f713bab363
       body: |
