@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update balena/cert-manager Docker tag to v0.5.6
+      hash: 4f23c7a5084361ce81f57883787a8babd8be1e7f
+      body: |
+        Update balena/cert-manager from 0.5.5 to 0.5.6
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.179
+  title: ""
+  date: 2026-12-06T09:34:33.905Z
+- commits:
     - subject: Update balena-sdk to v17.3.4
       hash: 7d7d0f9fa8140971c2402b784e0948ed186f00a0
       body: |

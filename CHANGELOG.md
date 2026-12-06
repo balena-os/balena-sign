@@ -4,6 +4,11 @@ Change log
 # v0.1.0
 ## (2022-12-09)
 
+# v1.5.179
+## (2026-12-06)
+
+* Update balena/cert-manager Docker tag to v0.5.6 [balena-renovate[bot]]
+
 # v1.5.178
 ## (2026-12-02)
 
