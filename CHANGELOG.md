@@ -4,6 +4,11 @@ Change log
 # v0.1.0
 ## (2022-12-09)
 
+# v1.5.180
+## (2026-12-07)
+
+* Update alpine Docker digest to 6944791 [balena-renovate[bot]]
+
 # v1.5.179
 ## (2026-12-06)
 

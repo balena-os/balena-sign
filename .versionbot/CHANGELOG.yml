@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update alpine Docker digest to 6944791
+      hash: 1f5afb320c582c9a52e89beb2ebd37144b820363
+      body: |
+        Update alpine
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.180
+  title: ""
+  date: 2026-12-07T19:47:05.805Z
+- commits:
     - subject: Update balena/cert-manager Docker tag to v0.5.6
       hash: 4f23c7a5084361ce81f57883787a8babd8be1e7f
       body: |
