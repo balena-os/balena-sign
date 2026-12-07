@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update semver to v3.2.1
+      hash: 0433a762564d5161a32b4bea27e752ca28f82997
+      body: |
+        Update semver from 3.2.0 to 3.2.1
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.182
+  title: ""
+  date: 2026-12-07T22:37:12.657Z
+- commits:
     - subject: Update a2wsgi to v1.10.11
       hash: 3ca3496beec19d6af8d5d035bd1bbca708b16461
       body: |
