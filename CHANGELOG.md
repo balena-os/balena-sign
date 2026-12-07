@@ -4,6 +4,11 @@ Change log
 # v0.1.0
 ## (2022-12-09)
 
+# v1.5.181
+## (2026-12-07)
+
+* Update a2wsgi to v1.10.11 [balena-renovate[bot]]
+
 # v1.5.180
 ## (2026-12-07)
 
