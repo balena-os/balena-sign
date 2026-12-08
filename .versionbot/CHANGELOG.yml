@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update idna to v3.21
+      hash: f6eb6b26518068e5c453f160198bfd8eaedd2d25
+      body: |
+        Update idna from 3.20 to 3.21
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.183
+  title: ""
+  date: 2026-12-08T00:51:07.708Z
+- commits:
     - subject: Update semver to v3.2.1
       hash: 0433a762564d5161a32b4bea27e752ca28f82997
       body: |

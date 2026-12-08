@@ -4,6 +4,11 @@ Change log
 # v0.1.0
 ## (2022-12-09)
 
+# v1.5.183
+## (2026-12-08)
+
+* Update idna to v3.21 [balena-renovate[bot]]
+
 # v1.5.182
 ## (2026-12-07)
 
