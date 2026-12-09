@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update inflection to v0.6.1
+      hash: 9575aa2253a1841fe5dcf47272ea3b4fa683c965
+      body: |
+        Update inflection from 0.5.1 to 0.6.1
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.184
+  title: ""
+  date: 2026-12-09T17:05:18.687Z
+- commits:
     - subject: Update idna to v3.21
       hash: f6eb6b26518068e5c453f160198bfd8eaedd2d25
       body: |

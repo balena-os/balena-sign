@@ -4,6 +4,11 @@ Change log
 # v0.1.0
 ## (2022-12-09)
 
+# v1.5.184
+## (2026-12-09)
+
+* Update inflection to v0.6.1 [balena-renovate[bot]]
+
 # v1.5.183
 ## (2026-12-08)
 
