@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update PyYAML to v6.0.5
+      hash: 70917005f2cde48e273e5ec740d9f27d78116077
+      body: |
+        Update PyYAML from 6.0.4 to 6.0.5
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.187
+  title: ""
+  date: 2026-12-15T20:36:22.791Z
+- commits:
     - subject: Update lazy-object-proxy to v1.13.1
       hash: 5d2331dd484b2e0d95efcf0e642663ffbadb7c2d
       body: |

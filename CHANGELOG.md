@@ -4,6 +4,11 @@ Change log
 # v0.1.0
 ## (2022-12-09)
 
+# v1.5.187
+## (2026-12-15)
+
+* Update PyYAML to v6.0.5 [balena-renovate[bot]]
+
 # v1.5.186
 ## (2026-12-15)
 
