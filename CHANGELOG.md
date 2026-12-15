@@ -4,6 +4,11 @@ Change log
 # v0.1.0
 ## (2022-12-09)
 
+# v1.5.186
+## (2026-12-15)
+
+* Update lazy-object-proxy to v1.13.1 [balena-renovate[bot]]
+
 # v1.5.185
 ## (2026-12-15)
 

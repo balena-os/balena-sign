@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update lazy-object-proxy to v1.13.1
+      hash: 5d2331dd484b2e0d95efcf0e642663ffbadb7c2d
+      body: |
+        Update lazy-object-proxy from 1.13.0 to 1.13.1
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.186
+  title: ""
+  date: 2026-12-15T18:50:16.265Z
+- commits:
     - subject: Update balena/cert-manager Docker tag to v0.5.7
       hash: 4ef4a6711188da89f1d85dd9b0ae1a8dfa29ea4d
       body: |
