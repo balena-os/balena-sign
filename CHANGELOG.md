@@ -4,6 +4,11 @@ Change log
 # v0.1.0
 ## (2022-12-09)
 
+# v1.5.188
+## (2026-12-16)
+
+* Update urllib3 to v2.8.1 [balena-renovate[bot]]
+
 # v1.5.187
 ## (2026-12-15)
 

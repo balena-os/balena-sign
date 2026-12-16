@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update urllib3 to v2.8.1
+      hash: b1755e8e18d394acca0331e874303eb1be42c869
+      body: |
+        Update urllib3 from 2.8.0 to 2.8.1
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.188
+  title: ""
+  date: 2026-12-16T04:32:41.240Z
+- commits:
     - subject: Update PyYAML to v6.0.5
       hash: 70917005f2cde48e273e5ec740d9f27d78116077
       body: |
