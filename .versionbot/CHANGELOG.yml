@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update asgiref to v3.14.0
+      hash: 9fb8f7a29885ee229b1be39c9457cf1888cfa3f6
+      body: |
+        Update asgiref from 3.13.0 to 3.14.0
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.189
+  title: ""
+  date: 2026-12-16T06:33:50.588Z
+- commits:
     - subject: Update urllib3 to v2.8.1
       hash: b1755e8e18d394acca0331e874303eb1be42c869
       body: |

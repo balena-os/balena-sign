@@ -4,6 +4,11 @@ Change log
 # v0.1.0
 ## (2022-12-09)
 
+# v1.5.189
+## (2026-12-16)
+
+* Update asgiref to v3.14.0 [balena-renovate[bot]]
+
 # v1.5.188
 ## (2026-12-16)
 
