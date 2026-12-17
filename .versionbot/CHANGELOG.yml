@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update alpine Docker digest to deacde4
+      hash: 3cdb915156bac4c104870347776a04de58c9fce1
+      body: |
+        Update alpine
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.191
+  title: ""
+  date: 2026-12-17T16:55:14.321Z
+- commits:
     - subject: Update balena/cert-manager Docker tag to v0.5.8
       hash: b2f5ebfe4e455a2f43ac2cd2ceea78313cb01662
       body: |
