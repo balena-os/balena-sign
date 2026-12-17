@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update balena/cert-manager Docker tag to v0.5.8
+      hash: b2f5ebfe4e455a2f43ac2cd2ceea78313cb01662
+      body: |
+        Update balena/cert-manager from 0.5.7 to 0.5.8
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.190
+  title: ""
+  date: 2026-12-17T10:39:34.772Z
+- commits:
     - subject: Update asgiref to v3.14.0
       hash: 9fb8f7a29885ee229b1be39c9457cf1888cfa3f6
       body: |
