@@ -1,4 +1,22 @@
 - commits:
+    - subject: Escape runtime shell variables in docker-compose.yml
+      hash: a1e39ede9d7273b098e9659beb3b2e2613d849aa
+      body: >
+        From balena CLI v26, balena push interpolates the compose file before
+
+        upload, so a bare $VAR or ${VAR} meant for the container's shell would
+        be
+
+        emptied. Escaping each $ as $$ keeps it for the shell, as before.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Christina Ying Wang
+      nested: []
+  version: 1.5.192
+  title: ""
+  date: 2026-12-26T14:59:03.964Z
+- commits:
     - subject: Update alpine Docker digest to deacde4
       hash: 3cdb915156bac4c104870347776a04de58c9fce1
       body: |

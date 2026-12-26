@@ -4,6 +4,11 @@ Change log
 # v0.1.0
 ## (2022-12-09)
 
+# v1.5.192
+## (2026-12-26)
+
+* Escape runtime shell variables in docker-compose.yml [Christina Ying Wang]
+
 # v1.5.191
 ## (2026-12-17)
 
