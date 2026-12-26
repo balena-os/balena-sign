@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update semver to v3.2.2
+      hash: 6fd08589ef965b3eb0fc871f16b7b9c3967c3bc3
+      body: |
+        Update semver from 3.2.1 to 3.2.2
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 1.5.193
+  title: ""
+  date: 2026-12-26T16:30:39.084Z
+- commits:
     - subject: Escape runtime shell variables in docker-compose.yml
       hash: a1e39ede9d7273b098e9659beb3b2e2613d849aa
       body: >

@@ -4,6 +4,11 @@ Change log
 # v0.1.0
 ## (2022-12-09)
 
+# v1.5.193
+## (2026-12-26)
+
+* Update semver to v3.2.2 [balena-renovate[bot]]
+
 # v1.5.192
 ## (2026-12-26)
 
