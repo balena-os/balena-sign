@@ -1,3 +1,3 @@
-FROM balena/cert-manager:0.5.8@sha256:cb323e5626641744e6d9fa99a2657d92e02d9d206f3a572f534291320d0c7608
+FROM balena/cert-manager:0.5.9@sha256:e0899d666b9c02b5f1fdbe27b4b549f7335cff570422b2670e4b06745bdbf6c9
 
 COPY *.json /opt/
